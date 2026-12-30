@@ -28,12 +28,17 @@ const images = {
   Seated_Calf_Stretch: ['1274/bcffdf52-3c36-4b0c-b787-fb84f20bf82d.png', 'erikocobra'],
 }
 
-export async function fetchExercises(signal) {
-  const response = await fetch(DATA_URL, { signal })
+let library
+
+export async function fetchExercises(signal = new AbortController().signal) {
+  if (library) return library
+  const response = await fetch(DATA_URL, { signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]) })
   if (!response.ok) throw new Error(`Exercise library unavailable (${response.status}).`)
   const data = await response.json()
   if (!Array.isArray(data)) throw new Error('The exercise library returned an unexpected format.')
-  const items = data.filter((item) => images[item.id] && item.name && Array.isArray(item.primaryMuscles) && Array.isArray(item.instructions)).map((item) => {
+  const items = data.filter((item) => item && Object.hasOwn(images, item.id) && typeof item.name === 'string'
+    && Array.isArray(item.primaryMuscles) && item.primaryMuscles.length && item.primaryMuscles.every((muscle) => typeof muscle === 'string')
+    && Array.isArray(item.instructions) && item.instructions.length && item.instructions.every((text) => typeof text === 'string')).map((item) => {
     const [path, author, version = 4] = images[item.id]
     return { ...item, image: `${imageBase}${path}`, imageAuthor: author, imageLicense: `CC BY-SA ${version}.0`, imageLicenseUrl: `https://creativecommons.org/licenses/by-sa/${version}.0/` }
   })
@@ -43,7 +48,8 @@ export async function fetchExercises(signal) {
     instructions: ['Start on your hands and knees with your spine in a neutral position.', 'Extend one arm forward and the opposite leg behind you without rotating your hips.', 'Pause briefly, return with control, and repeat on the other side.'],
     image: `${imageBase}1572/3d14e761-a73d-49da-8804-f3016a7573ff.png`, imageAuthor: 'Settebello', imageLicense: 'CC BY-SA 4.0', imageLicenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   })
-  return items
+  library = items
+  return library
 }
 
 const equipmentAllowed = {

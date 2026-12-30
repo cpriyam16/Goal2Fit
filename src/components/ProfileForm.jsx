@@ -9,7 +9,7 @@ const bodies = [
 
 export default function ProfileForm({ profile, setProfile, units, setUnits, assessment, onNext }) {
   const set = (key, value) => setProfile((prev) => ({ ...prev, [key]: value }))
-  const inches = profile.heightCm / 2.54
+  const inches = Math.round(profile.heightCm / 2.54 * 10) / 10
   const feet = Math.floor(inches / 12)
   const remainingInches = Math.round((inches - feet * 12) * 10) / 10
   return (
@@ -23,7 +23,7 @@ export default function ProfileForm({ profile, setProfile, units, setUnits, asse
       </div>
       <div className="form-section"><div className="field-label">BODY TYPE <span>Choose what feels closest</span></div><div className="body-options">{bodies.map((body) => <button key={body.value} type="button" className={`body-option ${profile.bodyType === body.value ? 'active' : ''}`} onClick={() => set('bodyType', body.value)}><div className="body-mini">{Object.entries(body.bars).map(([part, width]) => <i key={part} style={{ width }} />)}</div><strong>{body.label}</strong><span>{body.desc}</span>{profile.bodyType === body.value && <Check className="option-check" size={14} />}</button>)}</div></div>
       <div className="form-section"><div className="field-label">ACTIVITY LEVEL</div><div className="activity-options">{[['sedentary', 'Sedentary', 'Mostly sitting'], ['light', 'Lightly active', '1–2 days / week'], ['moderate', 'Moderately active', '3–5 days / week'], ['very', 'Very active', '6–7 days / week']].map(([value, name, desc]) => <button key={value} type="button" className={`activity-option ${profile.activity === value ? 'active' : ''}`} onClick={() => set('activity', value)}><span className="radio" /><span><strong>{name}</strong><small>{desc}</small></span></button>)}</div></div>
-      {!assessment && <p className="error">Enter an age of 18–100, height of 100–250 cm, and weight of 30–300 kg to continue.</p>}
+      {!assessment && <p role="alert" className="error">Enter an age of 18–100, height of {units.height === 'cm' ? '100–250 cm' : '3 ft 3.4 in–8 ft 2.4 in'}, and weight of {units.weight === 'kg' ? '30–300 kg' : '66.2–661.3 lbs'} to continue.</p>}
       <div className="form-footer"><span><Activity size={15} /> YOUR DATA STAYS ON THIS DEVICE</span><button className="primary-button" disabled={!assessment} onClick={onNext}>Set your goal <ArrowRight size={17} /></button></div>
     </section>
   )

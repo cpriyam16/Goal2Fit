@@ -2,6 +2,8 @@
 
 G2F is a responsive, dark-mode fitness planner that turns a body assessment and a personal goal into an illustrated training plan. It runs in the browser with React, Vite, Tailwind CSS and Lucide icons. No account, paid API or private API key is required.
 
+The [G2F logo](./public/g2f.svg) is shared by the header, footer and browser tab. The glass theme uses opaque panels when backdrop blur is unavailable or reduced transparency is requested.
+
 > **Health notice:** G2F is for adults and provides general estimates, not medical advice or a personalized prescription. Consult a qualified clinician or dietitian before making significant changes to your diet or exercise routine.
 
 ## What you can do
@@ -49,11 +51,13 @@ Open the local URL printed by Vite, normally `http://localhost:5173`.
 
 1. Complete your profile and select **Set your goal**.
 2. Choose a goal, target weight, duration, training days and equipment, then select **Build my plan**.
-3. Use the month, week and day controls to browse the plan. Select **Details** for a larger illustration and instructions, or use the swap control for an available alternative.
-4. Mark a workout complete and use its rest control to start the timer. The dashboard shows progress for the selected week.
+3. Browse the month, week and day controls. **Today** jumps to the current workout or recovery day while your plan is active. Select **Details** for a larger illustration and instructions, or use the swap control for an available alternative.
+4. Mark a workout complete and use its rest control to start the timer. The running timer stays visible as you scroll through the exercises.
 5. Use **Edit profile & plan** to change your inputs, or **Reset** to remove your plan from this browser.
 
-Plans begin on the Monday of the week they are built. Exercise swaps and completion checkmarks are associated with their particular week. Changing profile or goal inputs, rebuilding the plan, or confirming a reset clears workout progress and swaps.
+Plans begin on the Monday of the week they are built. Exercise swaps and completion checkmarks are associated with their particular week.
+
+Edits to an existing plan are drafts until saved. **Cancel edits**, **My plan**, or reloading the page discards the draft. Saving profile, unit or target weight changes keeps your schedule, swaps and workout history. Changing goal type, duration, training days or equipment asks for confirmation before replacing the schedule and clearing progress.
 
 ## Estimates and safety
 

@@ -1,3 +1,13 @@
+export function needsNewSchedule(previous, next) {
+  return ['type', 'days', 'equipment', 'weeks'].some((field) => previous[field] !== next[field])
+}
+
+export function todayInPlan(start, weeks, now = new Date()) {
+  const week = currentPlanWeek(start, weeks, now)
+  if (localDate(weekStart(start, week)) !== mondayOfWeek(now)) return null
+  return { week, weekday: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][now.getDay()] }
+}
+
 export function mondayOfWeek(date = new Date()) {
   const day = new Date(date.getFullYear(), date.getMonth(), date.getDate())
   day.setDate(day.getDate() - (day.getDay() + 6) % 7)

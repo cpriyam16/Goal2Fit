@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Goal to Fit</title>
+  <defs>
+    <linearGradient id="sprint" x1="8" y1="9" x2="55" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#baff9b"/>
+      <stop offset=".48" stop-color="#50f5be"/>
+      <stop offset="1" stop-color="#43d5ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="#081e29" stroke="#60e7cf" stroke-opacity=".42" stroke-width="2"/>
+  <path fill="url(#sprint)" d="M55 12 46 22H31c-7 0-11 5-12 12s2 10 8 10h10l2-7H27l8-9h18l-6 25H26C13 53 6 45 9 32 12 19 20 12 32 12Z"/>
+  <path fill="#edfff9" d="M39 12h16l-3 12-4-5-9 1 5-5Z"/>
+</svg>

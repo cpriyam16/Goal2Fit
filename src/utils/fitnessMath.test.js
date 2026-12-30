@@ -2,7 +2,22 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { defaultGoal, defaultProfile, getAssessment, getNutrition } from './fitnessMath.js'
 import { alternatives, createRoutine, eligibleExercises, prescription } from './exerciseApi.js'
-import { currentPlanWeek, migrateLegacyChecklist, mondayOfWeek, weekStart } from './planSchedule.js'
+import { currentPlanWeek, migrateLegacyChecklist, mondayOfWeek, needsNewSchedule, todayInPlan, weekStart } from './planSchedule.js'
+
+test('target weight edits keep the schedule but changes to workout structure require replacement', () => {
+  assert.equal(needsNewSchedule(defaultGoal, { ...defaultGoal, targetKg: 79 }), false)
+  for (const change of [{ type: 'lean' }, { weeks: 8 }, { days: 6 }, { equipment: 'gym' }]) {
+    assert.equal(needsNewSchedule(defaultGoal, { ...defaultGoal, ...change }), true)
+  }
+})
+
+test('today shortcut uses local dates and never labels a clamped week as current', () => {
+  const today = (day) => todayInPlan('2026-12-28', 4, new Date(2026, 11, day, 23, 59))
+  assert.equal(today(27), null)
+  assert.deepEqual(today(28), { week: 0, weekday: 'Mon' })
+  assert.deepEqual(today(55), { week: 3, weekday: 'Sun' })
+  assert.equal(today(56), null)
+})
 
 test('assessment uses Mifflin–St Jeor and the selected activity multiplier', () => {
   const result = getAssessment(defaultProfile)

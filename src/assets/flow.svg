@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" fill="none">
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="#65ffe1" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#65ffe1" stop-opacity=".16"/>
+      <stop offset=".78" stop-color="#86ccff" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#ab8fff" stop-opacity=".12"/>
+    </linearGradient>
+    <path id="line" d="M-200 510C480 710 600 -60 1080 170S1430 405 1740 -10" stroke="url(#light)"/>
+    <g id="band">
+      <use href="#line"/>
+      <use href="#line" transform="rotate(-1 960 130)"/>
+      <use href="#line" transform="rotate(-2 960 130)"/>
+      <use href="#line" transform="rotate(-3 960 130)"/>
+    </g>
+  </defs>
+  <use href="#band"/>
+  <use href="#band" transform="rotate(-4 960 130)"/>
+  <use href="#band" transform="rotate(-8 960 130)"/>
+  <use href="#band" transform="rotate(-12 960 130)"/>
+  <use href="#band" transform="rotate(-16 960 130)"/>
+</svg>
