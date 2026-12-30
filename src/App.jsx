@@ -72,7 +72,7 @@ function Header({ step, hasPlan, editPlan, returnToPlan, storageError, editing }
   const saveStatus = editing ? 'UNSAVED DRAFT' : 'SAVED ON THIS DEVICE'
   return <header className="topbar">
     <button type="button" className="brand" onClick={returnToPlan} aria-label="G2F — Goal to Fit">
-      <img src="/g2f.svg" width="46" height="46" alt="" />
+      <img src="g2f.svg" width="46" height="46" alt="" />
       <span>G<span>2</span>F<small>GOAL TO FIT</small></span>
     </button>
     <nav className="top-nav" aria-label="Main">
