@@ -1,8 +1,8 @@
 # G2F · Goal to Fit
 
-G2F is a responsive, dark-mode fitness planner that turns a body assessment and a personal goal into an illustrated training plan. It runs in the browser with React, Vite, Tailwind CSS and Lucide icons. No account, paid API or private API key is required.
+G2F is a responsive fitness planner that turns a body assessment and a personal goal into an illustrated training plan. It runs in the browser with React, Vite, Tailwind CSS and Lucide icons. No account, paid API or private API key is required.
 
-The [G2F logo](./public/g2f.svg) is shared by the header, footer and browser tab. The glass theme uses opaque panels when backdrop blur is unavailable or reduced transparency is requested.
+Used Glassmorphic design for the User Interface and arranged minimalistic interation behaviour to get most out of the application
 
 > **Health notice:** G2F is for adults and provides general estimates, not medical advice or a personalized prescription. Consult a qualified clinician or dietitian before making significant changes to your diet or exercise routine.
 
